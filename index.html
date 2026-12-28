@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prosthetics Matching Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">INTERACTIVE LEARNING ACTIVITY</p>
+    <h1>Find the Right Prosthetic</h1>
+    <p class="intro">Look at the person, compare the three options, and drag the correct prosthetic into place.</p>
+  </header>
+
+  <main class="game-layout">
+    <section class="person-panel" aria-labelledby="person-heading">
+      <div class="section-heading">
+        <span class="step-number">01</span>
+        <div>
+          <h2 id="person-heading">Complete the picture</h2>
+          <p>Drag the correct prosthetic onto the highlighted area.</p>
+        </div>
+      </div>
+
+      <div class="person-stage" id="person-stage">
+        <img class="person-image" src="assets/person.png" alt="Illustration of a person with one missing leg">
+        <div class="drop-zone" id="drop-zone" aria-label="Drop the prosthetic here">
+          <span class="target-plus">+</span>
+          <span class="target-label">Drop here</span>
+        </div>
+        <img class="attached-prosthetic" id="attached-prosthetic"
+             src="assets/prosthetic_3.png" alt="Correctly attached prosthetic" hidden>
+      </div>
+      <p class="stage-hint">The highlighted area marks the missing limb.</p>
+    </section>
+
+    <section class="options-panel" aria-labelledby="options-heading">
+      <div class="section-heading">
+        <span class="step-number">02</span>
+        <div>
+          <h2 id="options-heading">Choose a prosthetic</h2>
+          <p>There is one correct answer.</p>
+        </div>
+      </div>
+
+      <div class="options-list">
+        <article class="prosthetic-card" id="prosthetic-1" draggable="true" tabindex="0" role="button" aria-label="Prosthetic option 1">
+          <div class="option-image-wrap"><img src="assets/prosthetic_1.png" alt="Prosthetic option 1"></div>
+          <div class="option-copy"><span class="option-label">OPTION A</span><h3>Prosthetic 1</h3><p>Drag this option to the highlighted area.</p></div>
+          <span class="drag-icon" aria-hidden="true">⠿</span>
+        </article>
+
+        <article class="prosthetic-card" id="prosthetic-2" draggable="true" tabindex="0" role="button" aria-label="Prosthetic option 2">
+          <div class="option-image-wrap"><img src="assets/prosthetic_2.png" alt="Prosthetic option 2"></div>
+          <div class="option-copy"><span class="option-label">OPTION B</span><h3>Prosthetic 2</h3><p>Drag this option to the highlighted area.</p></div>
+          <span class="drag-icon" aria-hidden="true">⠿</span>
+        </article>
+
+        <article class="prosthetic-card" id="prosthetic-3" draggable="true" tabindex="0" role="button" aria-label="Prosthetic option 3">
+          <div class="option-image-wrap"><img src="assets/prosthetic_3.png" alt="Prosthetic option 3"></div>
+          <div class="option-copy"><span class="option-label">OPTION C</span><h3>Prosthetic 3</h3><p>Drag this option to the highlighted area.</p></div>
+          <span class="drag-icon" aria-hidden="true">⠿</span>
+        </article>
+      </div>
+
+      <div class="game-feedback" aria-live="polite">
+        <p id="feedback">Ready? Drag one of the three options onto the highlighted area.</p>
+        <div class="score-row"><span>Correct matches</span><strong id="score">0 / 1</strong></div>
+        <button id="restart-button" type="button">Start over</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>Learning about prosthetic technology through interactive play.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
